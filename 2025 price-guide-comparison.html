@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CA Price Guide Comparison - Member Prices Only</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            font-size: 13px;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+        .header p {
+            margin: 5px 0;
+            font-size: 16px;
+            opacity: 0.95;
+        }
+        .legend {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .legend-item {
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 8px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .added { background-color: #d4edda; border: 1px solid #c3e6cb; }
+        .removed { background-color: #f8d7da; border: 1px solid #f5c6cb; }
+        .modified { background-color: #fff3cd; border: 1px solid #ffeaa7; }
+        .price-increase { color: #d9534f; font-weight: bold; }
+        .price-decrease { color: #5cb85c; font-weight: bold; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            font-size: 13px;
+        }
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 12px 10px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .section-header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 15px 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .summary {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .summary h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 20px;
+        }
+        .summary ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        .summary li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        .highlight-note {
+            background-color: #fff9e6;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .subsection {
+            background-color: #ecf0f1;
+            padding: 10px 12px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        strong {
+            font-weight: 600;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background-color: #2980b9;
+        }
+        @media print {
+            .print-button { display: none; }
+            body { background-color: white; }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ Print/Save as PDF</button>
+
+    <div class="header">
+        <h1>🇨🇦 Canada Price Guide Comparison</h1>
+        <h2 style="margin: 10px 0; font-size: 20px;">Member Prices Only</h2>
+        <p><strong>OLD:</strong> February 1, 2025 ➔ <strong>NEW:</strong> December 18, 2025</p>
+    </div>
+
+    <div class="summary">
+        <h3>📊 Executive Summary</h3>
+        <ul>
+            <li><strong>✅ NEW:</strong> Front End Bonus structure added (4%-24%)</li>
+            <li><strong>📈 TREND:</strong> Most products increased 5-10%</li>
+            <li><strong>🆕 ADDED:</strong> 15+ new SKUs (Tru Face, LumiSpa lines)</li>
+            <li><strong>🗑️ REMOVED:</strong> 30+ products discontinued</li>
+            <li><strong>🔴 SECTIONS REMOVED:</strong> "Affiliate Pricing" (14 products)</li>
+        </ul>
+        
+        <p><strong>💰 Key Changes:</strong></p>
+        <ul>
+            <li><strong>Biggest Increases:</strong> Hand Lotion (+13.3%), Face Lift Activator (+12.5%), ReishiMax (+10.2%)</li>
+            <li><strong>Biggest Decreases:</strong> Tri-Phasic Toner (-28.6%), Night Cream (-27.7%), Cleanser (-26.8%)</li>
+            <li><strong>Product Line Changes:</strong> LumiSpa cleansers reformulated, Tru Face restructured, Boost removed from individuals</li>
+        </ul>
+    </div>
+
+    <div class="legend">
+        <strong style="font-size: 15px;">🎨 Legend:</strong><br><br>
+        <span class="legend-item added">Green = New Products</span>
+        <span class="legend-item removed">Red = Removed</span>
+        <span class="legend-item modified">Yellow = Price Changed</span>
+        <span class="price-increase" style="margin-left: 20px;">↑ = Increase</span>
+        <span class="price-decrease">↓ = Decrease</span>
+    </div>
+
+    <!-- LUMISPA -->
+    <div class="section-header">💎 AGELOC® LUMISPA®</div>
+    <table>
+        <tr>
+            <th style="width: 12%">SKU</th>
+            <th style="width: 40%">Product</th>
+            <th style="width: 16%">Feb 2025</th>
+            <th style="width: 16%">Dec 2025</th>
+            <th style="width: 16%">Change</th>
+        </tr>
+        
+        <tr class="modified">
+            <td>PB000012</td>
+            <td>ageLOC Rose Gold LumiSpa iO + Cleanser</td>
+            <td>$209</td>
+            <td>$232</td>
+            <td><span class="price-increase">+$23 (+11.0%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>PB000013</td>
+            <td>ageLOC Blue LumiSpa iO + Cleanser</td>
+            <td>$209</td>
+            <td>$232</td>
+            <td><span class="price-increase">+$23 (+11.0%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02002272</td>
+            <td>ageLOC LumiSpa iO Device Blue</td>
+            <td>$209</td>
+            <td>$232</td>
+            <td><span class="price-increase">+$23 (+11.0%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02002594</td>
+            <td>ageLOC LumiSpa iO Device Rose Gold</td>
+            <td>$209</td>
+            <td>$232</td>
+            <td><span class="price-increase">+$23 (+11.0%)</span></td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02001492</td>
+            <td>ageLOC LumiSpa Cleanser N/C</td>
+            <td>$52</td>
+            <td colspan="2"><strong>❌ REMOVED</strong> (replaced with Treatment Cleanser)</td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02001491</td>
+            <td>ageLOC LumiSpa Cleanser Sensitive</td>
+            <td>$52</td>
+            <td colspan="2"><strong>❌ REMOVED</strong></td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02001493</td>
+            <td>ageLOC LumiSpa Cleanser Oily</td>
+            <td>$52</td>
+            <td colspan="2"><strong>❌ REMOVED</strong></td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02001494</td>
+            <td>ageLOC LumiSpa Cleanser Dry</td>
+            <td>$52</td>
+            <td colspan="2"><strong>❌ REMOVED</strong></td>
+        </tr>
+        
+        <tr class="added">
+            <td>02004386</td>
+            <td>ageLOC LumiSpa Treatment Cleanser N/C (75 mL)</td>
+            <td>—</td>
+            <td>$39</td>
+            <td><strong>🆕 NEW</strong> (smaller size, lower price)</td>
+        </tr>
+        
+        <tr class="added">
+            <td>02004388</td>
+            <td>ageLOC LumiSpa Treatment Cleanser Sensitive (75 mL)</td>
+            <td>—</td>
+            <td>$39</td>
+            <td><strong>🆕 NEW</strong></td>
+        </tr>
+        
+        <tr class="added">
+            <td>02004387</td>
+            <td>ageLOC LumiSpa Treatment Cleanser Oily (75 mL)</td>
+            <td>—</td>
+            <td>$39</td>
+            <td><strong>🆕 NEW</strong></td>
+        </tr>
+        
+        <tr class="added">
+            <td>02004385</td>
+            <td>ageLOC LumiSpa Treatment Cleanser Dry (75 mL)</td>
+            <td>—</td>
+            <td>$39</td>
+            <td><strong>🆕 NEW</strong></td>
+        </tr>
+        
+        <tr>
+            <td>02001495</td>
+            <td>ageLOC LumiSpa Treatment Cleanser Blemish (100 mL)</td>
+            <td>$52</td>
+            <td>$52</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02002693</td>
+            <td>ageLOC LumiSpa Cleanser Rose</td>
+            <td>$63</td>
+            <td colspan="2"><strong>❌ REMOVED</strong></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001567</td>
+            <td>ageLOC LumiSpa IdealEyes®</td>
+            <td>$49</td>
+            <td>$52</td>
+            <td><span class="price-increase">+$3 (+6.1%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02002539</td>
+            <td>ageLOC LumiSpa Blemish Serum</td>
+            <td>$54</td>
+            <td>$57</td>
+            <td><span class="price-increase">+$3 (+5.6%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02002438-39</td>
+            <td>ageLOC LumiSpa iO Heads (Normal/Gentle/Firm Blue)</td>
+            <td>$49</td>
+            <td>$52</td>
+            <td><span class="price-increase">+$3 (+6.1%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02002665-66</td>
+            <td>ageLOC LumiSpa iO Heads (Normal/Gentle/Firm Rose Gold)</td>
+            <td>$49</td>
+            <td>$52</td>
+            <td><span class="price-increase">+$3 (+6.1%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02002440</td>
+            <td>ageLOC LumiSpa iO Accent White (Blue)</td>
+            <td>$87</td>
+            <td>$91</td>
+            <td><span class="price-increase">+$4 (+4.6%)</span></td>
+        </tr>
+        
+        <tr class="removed">
+            <td colspan="5" style="background-color: #ffe6e6;"><strong>❌ REMOVED:</strong> 02002667 (Rose Gold Accent Tip), 02002668 (Rose Gold Twin Pak), Old LumiSpa Heads (02310013-15), Old Accessories (02310050, 02310052, 02310009, 02310010)</td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001656</td>
+            <td>ageLOC LumiSpa iO Accent Twin Pak Blue</td>
+            <td>$18</td>
+            <td>$19</td>
+            <td><span class="price-increase">+$1 (+5.6%)</span></td>
+        </tr>
+        
+        <tr>
+            <td>02002443</td>
+            <td>ageLOC LumiSpa iO Stand Silver</td>
+            <td>$14</td>
+            <td>$14</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02002596</td>
+            <td>ageLOC LumiSpa iO Stand Rose Gold</td>
+            <td>$14</td>
+            <td>$14</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02002442</td>
+            <td>ageLOC LumiSpa iO Magnetic Charger</td>
+            <td>$12</td>
+            <td>$12</td>
+            <td>No change</td>
+        </tr>
+    </table>
+
+    <!-- WELLSPA -->
+    <div class="section-header">🏋️ AGELOC® WELLSPA iO®</div>
+    <table>
+        <tr>
+            <th style="width: 12%">SKU</th>
+            <th style="width: 40%">Product</th>
+            <th style="width: 16%">Feb 2025</th>
+            <th style="width: 16%">Dec 2025</th>
+            <th style="width: 16%">Change</th>
+        </tr>
+        
+        <tr class="modified">
+            <td>02002589</td>
+            <td>ageLOC WellSpa iO</td>
+            <td>$336</td>
+            <td>$349</td>
+            <td><span class="price-increase">+$13 (+3.9%)</span></td>
+        </tr>
+        
+        <tr class="added">
+            <td>PB000031</td>
+            <td>ageLOC WellSpa iO + Activating Gel</td>
+            <td>—</td>
+            <td>$395</td>
+            <td><strong>🆕 NEW SKU format</strong></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02130384</td>
+            <td>ageLOC WellSpa iO + Body Serum</td>
+            <td>$399</td>
+            <td>$395</td>
+            <td><span class="price-decrease">-$4 (-1.0%)</span></td>
+        </tr>
+        
+        <tr class="added">
+            <td>02130365</td>
+            <td>WellSpa iO Beauty and Wellness Bundle</td>
+            <td>—</td>
+            <td>$515</td>
+            <td><strong>🆕 NEW bundle</strong></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02130385</td>
+            <td>ageLOC WellSpa iO + Activating Gel + Body Serum</td>
+            <td>$455</td>
+            <td>$458</td>
+            <td><span class="price-increase">+$3 (+0.7%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02003903</td>
+            <td>ageLOC Dermatic Effects® Contouring Lotion</td>
+            <td>$57</td>
+            <td>$57</td>
+            <td>No change (name updated)</td>
+        </tr>
+        
+        <tr>
+            <td>02002490</td>
+            <td>ageLOC Body Serum</td>
+            <td>$63</td>
+            <td>$63</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02002889</td>
+            <td>ageLOC Body Activating Gel</td>
+            <td>$63</td>
+            <td>$63</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02002489</td>
+            <td>ageLOC Body Polish</td>
+            <td>$56</td>
+            <td>$56</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02003902</td>
+            <td>ageLOC Body Shaping Gel</td>
+            <td>$66</td>
+            <td>$70</td>
+            <td><span class="price-increase">+$4 (+6.1%)</span></td>
+        </tr>
+    </table>
+
+    <!-- BOOST -->
+    <div class="section-header">⚡ AGELOC® BOOST™</div>
+    <div class="highlight-note">
+        <strong>⚠️ CRITICAL:</strong> All ageLOC Boost products REMOVED from Individual Products section. Now only available in Bundles and Bulk Kits.
+    </div>
+    <table>
+        <tr>
+            <th style="width: 12%">SKU</th>
+            <th style="width: 50%">Product</th>
+            <th style="width: 38%">Status</th>
+        </tr>
+        
+        <tr class="removed">
+            <td>02001951</td>
+            <td>ageLOC Boost System</td>
+            <td><strong>❌ REMOVED</strong> (was $205)</td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02001931</td>
+            <td>ageLOC Boost Device</td>
+            <td><strong>❌ REMOVED</strong> (was $247)</td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02001928</td>
+            <td>ageLOC Boost Activating Serum</td>
+            <td><strong>❌ REMOVED</strong> (was $67, now "Brightening Serum" under Face Care)</td>
+        </tr>
+    </table>
+
+    <!-- GALVANIC SPA -->
+    <div class="section-header">💆 AGELOC® GALVANIC SPA®</div>
+    <table>
+        <tr>
+            <th style="width: 12%">SKU</th>
+            <th style="width: 40%">Product</th>
+            <th style="width: 16%">Feb 2025</th>
+            <th style="width: 16%">Dec 2025</th>
+            <th style="width: 16%">Change</th>
+        </tr>
+        
+        <tr class="modified">
+            <td>02122887</td>
+            <td>ageLOC Galvanic Spa Kit</td>
+            <td>$424</td>
+            <td>$445</td>
+            <td><span class="price-increase">+$21 (+5.0%)</span></td>
+        </tr>
+        
+        <tr>
+            <td>02310060</td>
+            <td>ageLOC Galvanic Spa Device</td>
+            <td>$394</td>
+            <td>$394</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001876</td>
+            <td>ageLOC Galvanic Spa Face Gels</td>
+            <td>$56</td>
+            <td>$62</td>
+            <td><span class="price-increase">+$6 (+10.7%)</span></td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02000961</td>
+            <td>ageLOC Galvanic Spa Refill Subscription</td>
+            <td>$103</td>
+            <td colspan="2"><strong>❌ REMOVED</strong></td>
+        </tr>
+        
+        <tr>
+            <td>02003866</td>
+            <td>ageLOC Galvanic Spa Spot Treatment Head</td>
+            <td>$21</td>
+            <td>$21</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02003896</td>
+            <td>ageLOC Galvanic Spa Face Conductor Replacement</td>
+            <td>$21</td>
+            <td>$21</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02310170</td>
+            <td>ageLOC Galvanic Spa Scalp Conductor Replacement</td>
+            <td>$21</td>
+            <td>$21</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02101335</td>
+            <td>ageLOC Galvanic Body Spa®</td>
+            <td>$510</td>
+            <td>$536</td>
+            <td><span class="price-increase">+$26 (+5.1%)</span></td>
+        </tr>
+        
+        <tr>
+            <td>02122856</td>
+            <td>ageLOC Galvanic Body Spa Kit</td>
+            <td>$256</td>
+            <td>$256</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02003897</td>
+            <td>ageLOC Galvanic Body Spa Conductor Replacement</td>
+            <td>$21</td>
+            <td>$21</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02007643</td>
+            <td>ageLOC Galvanic Body Spa Quick Start Guide</td>
+            <td>$1</td>
+            <td>$1</td>
+            <td>No change</td>
+        </tr>
+    </table>
+
+    <!-- TRU FACE -->
+    <div class="section-header">✨ AGELOC® TRU FACE® - MAJOR RESTRUCTURING</div>
+    <div class="highlight-note">
+        <strong>📌 SIGNIFICANT CHANGES:</strong> 3 products removed, 6 new products added. Complete line reorganization.
+    </div>
+    <table>
+        <tr>
+            <th style="width: 12%">SKU</th>
+            <th style="width: 40%">Product</th>
+            <th style="width: 16%">Feb 2025</th>
+            <th style="width: 16%">Dec 2025</th>
+            <th style="width: 16%">Change</th>
+        </tr>
+        
+        <tr>
+            <td colspan="5" class="subsection">UNCHANGED PRODUCTS</td>
+        </tr>
+        
+        <tr>
+            <td>02004312</td>
+            <td>ageLOC Tru Face Peptide Retinol Complex</td>
+            <td>$89</td>
+            <td>$89</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02002971</td>
+            <td>ageLOC Tru Face Peptide Retinol Complex Refill</td>
+            <td>$84</td>
+            <td>$84</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02102892</td>
+            <td>ageLOC Tru Face Essence Ultra</td>
+            <td>$205</td>
+            <td>$205</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02002972</td>
+            <td>ageLOC Tru Face Essence Ultra Refill 60ct</td>
+            <td>$185</td>
+            <td>$185</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td colspan="5" class="subsection">REMOVED PRODUCTS</td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02102945</td>
+            <td>ageLOC Tru Face Essence Ultra Uplifting Cream</td>
+            <td>$140</td>
+            <td colspan="2"><strong>❌ REMOVED</strong></td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02102893</td>
+            <td>ageLOC Tru Face Duet</td>
+            <td>$179</td>
+            <td colspan="2"><strong>❌ REMOVED</strong></td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02102704</td>
+            <td>Tru Face Line Corrector</td>
+            <td>$58</td>
+            <td colspan="2"><strong>❌ REMOVED</strong> (replaced by 02004263)</td>
+        </tr>
+        
+        <tr>
+            <td colspan="5" class="subsection">NEW PRODUCTS ADDED</td>
+        </tr>
+        
+        <tr class="added">
+            <td>02004291</td>
+            <td>ageLOC Tru Face Uplifting Rich Cream</td>
+            <td>—</td>
+            <td>$85</td>
+            <td><strong>🆕 NEW</strong></td>
+        </tr>
+        
+        <tr class="added">
+            <td>02004292</td>
+            <td>ageLOC Tru Face Uplifting Rich Cream Refill</td>
+            <td>—</td>
+            <td>$75</td>
+            <td><strong>🆕 NEW</strong></td>
+        </tr>
+        
+        <tr class="added">
+            <td>02004260</td>
+            <td>ageLOC Tru Face Future Serum</td>
+            <td>—</td>
+            <td>$170</td>
+            <td><strong>🆕 NEW</strong></td>
+        </tr>
+        
+        <tr class="added">
+            <td>02004269</td>
+            <td>ageLOC Tru Face Future Serum Refill</td>
+            <td>—</td>
+            <td>$157</td>
+            <td><strong>🆕 NEW</strong></td>
+        </tr>
+        
+        <tr class="added">
+            <td>02004268</td>
+            <td>ageLOC Tru Face Radiant Day</td>
+            <td>—</td>
+            <td>$68</td>
+            <td><strong>🆕 NEW</strong></td>
+        </tr>
+        
+        <tr class="added">
+            <td>02004263</td>
+            <td>ageLOC Tru Face Line Corrector</td>
+            <td>—</td>
+            <td>$62</td>
+            <td><strong>🆕 NEW SKU</strong> (replaces 02102704, +$4)</td>
+        </tr>
+    </table>
+
+    <!-- FACE CARE -->
+    <div class="section-header">🌟 AGELOC® FACE CARE</div>
+    <table>
+        <tr>
+            <th style="width: 12%">SKU</th>
+            <th style="width: 50%">Product</th>
+            <th style="width: 38%">Status</th>
+        </tr>
+        
+        <tr class="removed">
+            <td>02103774</td>
+            <td>ageLOC Transformation</td>
+            <td><strong>❌ REMOVED</strong> (was $491)</td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02003882</td>
+            <td>ageLOC Gentle Cleanse & Tone</td>
+            <td><strong>❌ REMOVED</strong> (was $66)</td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02003883</td>
+            <td>ageLOC Future Serum</td>
+            <td><strong>❌ REMOVED</strong> (was $287)</td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02003904</td>
+            <td>ageLOC Radiant Day</td>
+            <td><strong>❌ REMOVED</strong> (was $88)</td>
+        </tr>
+        
+        <tr>
+            <td>02003880</td>
+            <td>ageLOC Transforming Night</td>
+            <td>✅ Still available - $102 (unchanged)</td>
+        </tr>
+        
+        <tr class="added">
+            <td>02001928</td>
+            <td>ageLOC Boost Brightening Serum</td>
+            <td><strong>🆕 MOVED HERE</strong> from Boost section - $63</td>
+        </tr>
+        
+        <tr class="added">
+            <td>02001876</td>
+            <td>ageLOC GS Facial Gels</td>
+            <td><strong>🆕 LISTED HERE</strong> - $62 (same as Galvanic Spa Face Gels)</td>
+        </tr>
+    </table>
+
+    <!-- 180 -->
+    <div class="section-header">🌞 NU SKIN 180°®</div>
+    <table>
+        <tr>
+            <th style="width: 12%">SKU</th>
+            <th style="width: 40%">Product</th>
+            <th style="width: 16%">Feb 2025</th>
+            <th style="width: 16%">Dec 2025</th>
+            <th style="width: 16%">Change</th>
+        </tr>
+        
+        <tr class="modified">
+            <td>02002142</td>
+            <td>180° Face Wash</td>
+            <td>$43</td>
+            <td>$46</td>
+            <td><span class="price-increase">+$3 (+7.0%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02002143</td>
+            <td>180° Facial Peel & Neutralizer</td>
+            <td>$70</td>
+            <td>$74</td>
+            <td><span class="price-increase">+$4 (+5.7%)</span></td>
+        </tr>
+    </table>
+
+    <!-- TRI-PHASIC -->
+    <div class="section-header">💫 TRI-PHASIC BRIGHT® - PRICE DECREASES</div>
+    <div class="highlight-note">
+        <strong>📌 UNUSUAL:</strong> Unlike most products, Tri-Phasic Bright shows significant PRICE DECREASES (20-29%).
+    </div>
+    <table>
+        <tr>
+            <th style="width: 12%">SKU</th>
+            <th style="width: 40%">Product</th>
+            <th style="width: 16%">Feb 2025</th>
+            <th style="width: 16%">Dec 2025</th>
+            <th style="width: 16%">Change</th>
+        </tr>
+        
+        <tr class="removed">
+            <td>02130406</td>
+            <td>Tri-Phasic Bright System</td>
+            <td>$242</td>
+            <td colspan="2"><strong>❌ REMOVED</strong></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02002276</td>
+            <td>Tri-Phasic Bright Cleanser</td>
+            <td>$41</td>
+            <td>$30</td>
+            <td><span class="price-decrease">-$11 (-26.8%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02002273</td>
+            <td>Tri-Phasic Bright Toner</td>
+            <td>$49</td>
+            <td>$35</td>
+            <td><span class="price-decrease">-$14 (-28.6%)</span></td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02002277</td>
+            <td>Tri-Phasic Bright Essence</td>
+            <td>$80</td>
+            <td colspan="2"><strong>❌ REMOVED</strong></td>
+        </tr>
+        
+        <tr class="removed">
+            <td>02002274</td>
+            <td>Tri-Phasic Bright Day Milk Lotion</td>
+            <td>$67</td>
+            <td colspan="2"><strong>❌ REMOVED</strong></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02002275</td>
+            <td>Tri-Phasic Bright Night Cream</td>
+            <td>$65</td>
+            <td>$47</td>
+            <td><span class="price-decrease">-$18 (-27.7%)</span></td>
+        </tr>
+    </table>
+
+    <!-- NUTRICENTIALS -->
+    <div class="section-header">🧴 NUTRICENTIALS® BIOADAPTIVE SKIN CARE®</div>
+    <table>
+        <tr>
+            <th style="width: 12%">SKU</th>
+            <th style="width: 40%">Product</th>
+            <th style="width: 16%">Feb 2025</th>
+            <th style="width: 16%">Dec 2025</th>
+            <th style="width: 16%">Change</th>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001781</td>
+            <td>Nutricentials To Be Clear</td>
+            <td>$25</td>
+            <td>$27</td>
+            <td><span class="price-increase">+$2 (+8.0%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001780</td>
+            <td>Nutricentials HydraClean</td>
+            <td>$25</td>
+            <td>$27</td>
+            <td><span class="price-increase">+$2 (+8.0%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001784</td>
+            <td>Nutricentials In Balance</td>
+            <td>$22</td>
+            <td>$23</td>
+            <td><span class="price-increase">+$1 (+4.5%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001783</td>
+            <td>Nutricentials Here You Glow</td>
+            <td>$25</td>
+            <td>$27</td>
+            <td><span class="price-increase">+$2 (+8.0%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001791</td>
+            <td>Nutricentials Celltrex® Always Right</td>
+            <td>$61</td>
+            <td>$65</td>
+            <td><span class="price-increase">+$4 (+6.6%)</span></td>
+        </tr>
+        
+        <tr>
+            <td colspan="5" style="text-align: center; background-color: #f0f0f0;"><em>Serum Pumps - All Unchanged at $49</em></td>
+        </tr>
+        
+        <tr>
+            <td>02002416</td>
+            <td>Nutricentials Bakuchiol Pump</td>
+            <td>$49</td>
+            <td>$49</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02002527</td>
+            <td>Nutricentials Vitamin C + Collagen Pump</td>
+            <td>$49</td>
+            <td>$49</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02002403</td>
+            <td>Nutricentials Hyaluronic Acid + B5 Pump</td>
+            <td>$49</td>
+            <td>$49</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr>
+            <td>02002405</td>
+            <td>Nutricentials Ceramides + Postbiotics Pump</td>
+            <td>$49</td>
+            <td>$49</td>
+            <td>No change</td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001795</td>
+            <td>Nutricentials Eye Love Bright Eyes</td>
+            <td>$42</td>
+            <td>$44</td>
+            <td><span class="price-increase">+$2 (+4.8%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001788</td>
+            <td>Nutricentials Dew All Day</td>
+            <td>$43</td>
+            <td>$46</td>
+            <td><span class="price-increase">+$3 (+7.0%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001793</td>
+            <td>Nutricentials Moisturize Me</td>
+            <td>$43</td>
+            <td>$45</td>
+            <td><span class="price-increase">+$2 (+4.7%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001787</td>
+            <td>Nutricentials Thirst Fix</td>
+            <td>$43</td>
+            <td>$46</td>
+            <td><span class="price-increase">+$3 (+7.0%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001796</td>
+            <td>Nutricentials Pillow Glow</td>
+            <td>$36</td>
+            <td>$38</td>
+            <td><span class="price-increase">+$2 (+5.6%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001785</td>
+            <td>Nutricentials Day Dream Cream SPF 35</td>
+            <td>$43</td>
+            <td>$45</td>
+            <td><span class="price-increase">+$2 (+4.7%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001786</td>
+            <td>Nutricentials Day Dream Lotion SPF 35</td>
+            <td>$43</td>
+            <td>$46</td>
+            <td><span class="price-increase">+$3 (+7.0%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001790</td>
+            <td>Nutricentials Spa Day</td>
+            <td>$29</td>
+            <td>$31</td>
+            <td><span class="price-increase">+$2 (+6.9%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001789</td>
+            <td>Nutricentials Brighter Day</td>
+            <td>$23</td>
+            <td>$25</td>
+            <td><span class="price-increase">+$2 (+8.7%)</span></td>
+        </tr>
+        
+        <tr class="modified">
+            <td>02001792</td>
+            <td>Nutricentials Celltrex Recovery Mask</td>
+            <td>$35</td>
+            <td>$37</td>
+            <td><span class="price-increase">+$2 (+5.7%)</span></td>
+        </tr>
+        
+        <tr class="removed">
+            <td colspan="5" style="background-color: #ffe6e6;"><strong>❌ REMOVED:</strong> Hydrating Lip Mask ($47), Under-Eye Masks ($48), Gold Lip Mask ($77), Gold Under-Eye Masks ($82)</td>
+        </tr>
+    </table>
+
+    <!-- OTHER CATEGORIES SUMMARY -->
+    <div class="section-header">📝 OTHER CATEGORIES - Quick Summary</div>
+    <table>
+        <tr>
+            <th style="width: 25%">Category</th>
+            <th style="width: 75%">Key Changes (Member Prices)</th>
+        </tr>
+        
+        <tr>
+            <td><strong>NU SKIN® FACE CARE</strong></td>
+            <td>
+                • Ultimate Waterfull Mask: $22 → $23 (+4.5%)<br>
+                • Face Lift Powder: $37 → $39 (+5.4%)<br>
+                • Face Lift Activator: $16 → $18 (+12.5%)<br>
+                • Rejuvenating Cream: $41 → $35 (-14.6%) ⚠️<br>
+                • NaPCA Moisturizer: $38 → $40 (+5.3%)<br>
+                • NaPCA Moisture Mist: $19 → $20 (+5.3%)<br>
+                • REMOVED: Enhancer Skin Conditioning Gel ($22)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>SKIN CARE LINES</strong></td>
+            <td>
+                <strong>Restore:</strong> Toner $46→$49, Serum $52→$55, AM/PM $50→$53<br>
+                <strong>Bright:</strong> Toner $38→$40, AM/PM $34→$36<br>
+                <strong>Gentle:</strong> Toner $38→$40, AM/PM $34→$36
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>NU COLOUR®</strong></td>
+            <td>
+                • Cleansing Balm: $48 → $51 (+6.3%)<br>
+                • Lip Mask: $29 → $31 (+6.9%)<br>
+                • Peptide Pout: $20 → $21 (+5.0%)<br>
+                • Lash + Brow Serum: $60 → $63 (+5.0%)<br>
+                • Mascara: $28 → $30 (+7.1%)<br>
+                • REMOVED: BB+ Foundation ($45)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>EPOCH®</strong></td>
+            <td>
+                • Cica Balm: $34 → $36 (+5.9%)<br>
+                • Baobab Body Butter: $40 → $42 (+5.0%)<br>
+                • Glacial Marine Mud: $27 → $29 (+7.4%)<br>
+                • Sole Solution: $39 → $41 (+5.1%)<br>
+                • Firewalker: $22 → $24 (+9.1%)<br>
+                • Polishing Bar: $19 → $20 (+5.3%)<br>
+                • IceDancer: $22 → $24 (+9.1%)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>SUNRIGHT®</strong></td>
+            <td>
+                • Insta Glow: $35 → $37 (+5.7%)<br>
+                • Solar Screen SPF 50+: $46 → $46 (unchanged)<br>
+                • Lip Balm SPF 15: NEW $17<br>
+                • REMOVED: Moisturizing Lip Balm ($19)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>HAIR CARE</strong></td>
+            <td>
+                <strong>Nutriol:</strong> Shampoo $48→$51, Conditioner $48→$51, Serum $62→$66, System $148→$155<br>
+                <strong>ReNu:</strong> Shampoos $60→$63, Conditioner $60→$63, Mask $32→$34<br>
+                • REMOVED: ReNu Volumizing Conditioner, ReNu Hair Oil ($40)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>BODY CARE</strong></td>
+            <td>
+                • Liquid Body Lufra: $19 → $20 (+5.3%)<br>
+                • Hand Lotion: $15 → $17 (+13.3%) ⚠️ Highest increase<br>
+                • Perennial Body Lotion: $34 → $36 (+5.9%)<br>
+                • Body Smoother: $20 → $21 (+5.0%)<br>
+                • Body Cleansing Gel: $27 → $29 (+7.4%)<br>
+                • Liquid Body Bar: $19 → $20 (+5.3%)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>AP 24®</strong></td>
+            <td>
+                • Whitening Fluoride Free: $17 → $18 (+5.9%)<br>
+                • Whitening Fluoride: $17 → $18 (+5.9%)<br>
+                • REMOVED: Smile Pop Toothbrush ($3)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>MYND360™</strong></td>
+            <td>
+                • Night Time: NEW $68<br>
+                • Relaxing Body Cream: $38<br>
+                • Energizing Hand & Body Wash: $26
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>PHARMANEX®</strong></td>
+            <td>
+                • Ai/E10: $67 → $71 (+6.0%)<br>
+                • Bone Formula: $58 → $61 (+5.2%)<br>
+                • Cartilage Formula: $80 → $84 (+5.0%)<br>
+                • Eye Formula: $59 → $62 (+5.1%)<br>
+                • G3 Juice: $131 → $138 (+5.3%)<br>
+                • Marine Omega: $80 → $84 (+5.0%)<br>
+                • Nano CoQ10: $74 → $78 (+5.4%)<br>
+                • Nu Biome: $100 → $99 (-1.0%)<br>
+                • Nu Ease: $55 → $58 (+5.5%)<br>
+                • ProBio PCC: $53 → $56 (+5.7%)<br>
+                • ReishiMax: $127 → $140 (+10.2%)<br>
+                • Tegreen 97 (120ct): $92 → $97 (+5.4%)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>ageLOC® PHARMANEX®</strong></td>
+            <td>
+                • Y-Span: $175 → $175 (unchanged)<br>
+                • Meta: $142 → $157 (+10.6%)<br>
+                • R2 Night: $95 → $100 (+5.3%)<br>
+                • R2 Day: $85 → $90 (+5.9%)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>BEAUTY FOCUS®</strong></td>
+            <td>
+                • Collagen+ Peach: $142 → $150 (+5.6%)<br>
+                • Collagen+ Strawberry: NEW $150<br>
+                • Collagen+ Powder: $95 → $95 (unchanged)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>TR90®</strong></td>
+            <td>
+                • GreenShake: $126 (unchanged)<br>
+                • Control: $191 (unchanged)<br>
+                • REMOVED: Protein Boost ($70), JumpStart ($165)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>VITAMEAL®</strong></td>
+            <td>
+                • All VitaMeal products: Unchanged<br>
+                • 10 Meals: $15 • 30 Meals: $40 • 5 Bags: $197
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>SAMPLE SACHETS</strong></td>
+            <td>
+                • All unchanged: $1.30 single / $13.00 for 10pk<br>
+                • Some variants removed
+            </td>
+        </tr>
+    </table>
+
+    <!-- FINAL SUMMARY -->
+    <div class="section-header">📊 FINAL SUMMARY</div>
+    <table>
+        <tr>
+            <th style="width: 30%">Metric</th>
+            <th style="width: 70%">Details</th>
+        </tr>
+        
+        <tr>
+            <td><strong>Products Removed</strong></td>
+            <td>30+ individual products discontinued</td>
+        </tr>
+        
+        <tr>
+            <td><strong>New Products</strong></td>
+            <td>15+ new SKUs added</td>
+        </tr>
+        
+        <tr>
+            <td><strong>Average Increase</strong></td>
+            <td>5-10% across most categories</td>
+        </tr>
+        
+        <tr>
+            <td><strong>Highest Increases</strong></td>
+            <td>
+                1. Hand Lotion: +$2 (+13.3%)<br>
+                2. Face Lift Activator: +$2 (+12.5%)<br>
+                3. LumiSpa iO Devices: +$23 (+11.0%)<br>
+                4. Galvanic Face Gels: +$6 (+10.7%)<br>
+                5. ReishiMax GLp: +$13 (+10.2%)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>Notable Decreases</strong></td>
+            <td>
+                • Tri-Phasic Bright Toner: -$14 (-28.6%)<br>
+                • Tri-Phasic Bright Night Cream: -$18 (-27.7%)<br>
+                • Tri-Phasic Bright Cleanser: -$11 (-26.8%)<br>
+                • Rejuvenating Cream: -$6 (-14.6%)
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>Major Changes</strong></td>
+            <td>
+                • LumiSpa: Cleanser line completely overhauled<br>
+                • Tru Face: 3 removed, 6 added<br>
+                • Boost: Removed from individual products<br>
+                • Affiliate Pricing: Entire section removed
+            </td>
+        </tr>
+        
+        <tr>
+            <td><strong>Unchanged Products</strong></td>
+            <td>
+                • VitaMeal, Sample sachets<br>
+                • Accessories (stands, chargers)<br>
+                • Serum pumps, Select bundles<br>
+                • Y-Span, TR90 GreenShake/Control
+            </td>
+        </tr>
+    </table>
+
+    <!-- FOOTER -->
+    <div style="background-color: #34495e; color: white; padding: 25px; margin-top: 40px; border-radius: 8px; text-align: center;">
+        <h3 style="margin-top: 0;">🇨🇦 Price Comparison Complete</h3>
+        <p style="font-size: 14px;">February 1, 2025 → December 18, 2025</p>
+        <p style="font-size: 13px; margin-top: 15px; opacity: 0.9;">
+            <strong>Member Prices Only</strong><br>
+            Comprehensive comparison of all pricing changes
+        </p>
+        <p style="font-size: 11px; margin-top: 20px; opacity: 0.7;">
+            Green = Added | Red = Removed | Yellow = Modified | ↑ = Increase | ↓ = Decrease
+        </p>
+    </div>
+
+</body>
+</html>
